@@ -28,7 +28,7 @@ export async function POST(request: Request) {
 
   // Simulate model latency. Kept deliberately slow so the scanning animation
   // is clearly visible; tune down once the real service is wired up.
-  await new Promise((resolve) => setTimeout(resolve, 3000));
+  await new Promise((resolve) => setTimeout(resolve, 5000));
 
   return NextResponse.json(lookupFixture(filename));
 }

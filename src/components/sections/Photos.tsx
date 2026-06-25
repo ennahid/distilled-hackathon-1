@@ -13,7 +13,7 @@ export default function Photos({ photo, onRemovePhoto }: PhotosProps) {
     <Panel title="Photos" bodyClassName="p-0">
       {photo ? (
         <div className="border-b border-l-[3px] border-[#d3dbe2] border-l-[#3b6fe0] bg-[#eaf2fd] px-4 py-3 text-[13px] text-[#2b3a4a]">
-          Fields suggested by AI — tap any field to edit
+          I filled these in — click any field to edit
         </div>
       ) : null}
 

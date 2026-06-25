@@ -118,22 +118,21 @@ export default function AiAutofillModal({
 
         {phase === "prompt" && (
           <div className="text-center">
-            <div className="mx-auto mb-3 flex h-20 w-28 items-center justify-center rounded-full text-white">
+            {/* <div className="mx-auto mb-3 flex h-20 w-28 items-center justify-center rounded-full text-white"> */}
               {/* <SparkleIcon className="h-6 w-6" /> */}
-              <DotLottieReact
+              {/* <DotLottieReact
                 src="/lotties/claude.lottie"
                 autoplay
                 loop
                 className="h-28 w-28"
-              />
-            </div>
+              /> */}
+            {/* </div> */}
             <h2 className="text-[20px] font-bold text-[#2b2b2b]">
-              Try AI auto-fill
+              Let me take a look ✨
             </h2>
             <p className="mx-auto mt-2 max-w-[350px] text-[13px] leading-relaxed text-[#6e7b88]">
-              Upload a photo of your item and our AI will pick the category and
-              write your title &amp; description, then take you straight to the
-              details.
+              Upload a photo and I&apos;ll pick the category and write your
+              title &amp; description — then take you straight to the details.
             </p>
 
             <label
@@ -173,7 +172,7 @@ export default function AiAutofillModal({
             </label>
 
             <p className="mt-4 text-[11px] text-[#9aa4ad]">
-              ✨ Beta. you can edit everything afterwards.
+              ✨ Beta — you can edit everything afterwards.
             </p>
           </div>
         )}
@@ -210,10 +209,10 @@ export default function AiAutofillModal({
         {phase === "review" && (
           <div>
             <h2 className="text-center text-[19px] font-bold text-[#2b2b2b]">
-              Here&apos;s what our AI found
+              Here&apos;s what I found!
             </h2>
             <p className="mx-auto mt-1 max-w-[360px] text-center text-[12px] text-[#9aa4ad]">
-              Review and tweak the details, then continue.
+              Tweak anything that&apos;s off, then continue.
             </p>
 
             {preview ? (
@@ -308,11 +307,10 @@ export default function AiAutofillModal({
         {phase === "error" && (
           <div className="py-3 text-center">
             <p className="text-[14px] font-bold text-[#cf3b3b]">
-              Couldn&apos;t analyze that photo
+              Hmm, I couldn&apos;t read that photo
             </p>
             <p className="mx-auto mt-1 max-w-[320px] text-[12px] text-[#6e7b88]">
-              The AI service is still under construction. Please try again in a
-              moment.
+              I&apos;m still in beta — give it another go in a moment.
             </p>
             <button
               type="button"

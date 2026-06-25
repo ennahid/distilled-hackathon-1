@@ -3,6 +3,13 @@
 import { useMemo, useState } from "react";
 import { categories, topCategories } from "@/lib/categories";
 import { TagIcon, ClipboardIcon, CloseIcon, SparkleIcon } from "@/components/icons";
+import dynamic from "next/dynamic";
+
+// dotLottie player is a browser-only (WASM) component — load it client-side only.
+const DotLottieReact = dynamic(
+  () => import("@lottiefiles/dotlottie-react").then((m) => m.DotLottieReact),
+  { ssr: false },
+);
 
 type CategoryStepProps = {
   onSelect: (top: string, sub: string) => void;
@@ -137,22 +144,31 @@ export default function CategoryStep({ onSelect, onOpenAi }: CategoryStepProps) 
 
       {/* AI auto-fill promo */}
       <div className="mx-auto mb-8 flex max-w-[760px] flex-wrap items-center gap-4 rounded-[10px] border border-[#f0dcb4] bg-gradient-to-r from-[#fff9f0] to-[#fdf2e1] px-5 py-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f9a23c] to-[#f4901e] text-white">
+        {/* <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f9a23c] to-[#f4901e] text-white">
           <SparkleIcon className="h-6 w-6" />
-        </div>
+        </div> */}
+        <div className="mx-auto mb-3 flex h-4 w-16 items-center justify-center rounded-full text-white">
+              {/* <SparkleIcon className="h-6 w-6" /> */}
+              <DotLottieReact
+                src="/lotties/claude.lottie"
+                autoplay
+                loop
+                className="mb-3 scale-200"
+              />
+            </div>
         <div className="min-w-[180px] flex-1">
           <h3 className="text-[15px] font-bold text-[#2b2b2b]">
-            Let AI fill in your ad
+            Hi, let me fill in your ad
           </h3>
           <p className="mt-0.5 text-[13px] text-[#6e7b88]">
-            Upload a photo of your item & we&apos;ll choose the category and
+            Upload a photo of your item and I&apos;ll choose the category and
             write your title &amp; description.
           </p>
         </div>
         <button
           type="button"
           onClick={onOpenAi}
-          className="inline-flex shrink-0 items-center gap-2 rounded-[6px] border border-[#e08612] bg-gradient-to-b from-[#f9a23c] to-[#f4901e] px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)] hover:to-[#ef8a16]"
+          className="inline-flex shrink-0 items-center gap-2 rounded-[6px] border border-[#e08612] bg-gradient-to-b from-[#f9a23c] to-[#f4901e] px-4 py-2.5 text-[13px] font-bold text-white shadow-[0_1px_1px_rgba(0,0,0,0.06)] hover:to-[#ef8a16] cursor-pointer"
         >
           <SparkleIcon className="h-4 w-4" />
           Auto-fill with AI
