@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f6f6f6;
+  color: #333333;
+  font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Form controls (Adverts.ie look) ---- */
+.adv-input {
+  border: 1px solid #c5cdd5;
+  border-radius: 2px;
+  background: #ffffff;
+  padding: 5px 7px;
+  font-size: 13px;
+  color: #333333;
+}
+
+.adv-input::placeholder {
+  color: #aab3bb;
+}
+
+.adv-input:focus {
+  outline: none;
+  border-color: #8db3da;
+  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.18);
+}
+
+.adv-select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid #c5cdd5;
+  border-radius: 2px;
+  background-color: #ffffff;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%237a8590' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  padding: 6px 28px 6px 9px;
+  font-size: 13px;
+  color: #333333;
+}
+
+.adv-select:focus {
+  outline: none;
+  border-color: #8db3da;
+  box-shadow: 0 0 0 2px rgba(74, 144, 217, 0.18);
+}
+
+/* Blue "Upload" button */
+.upload-btn {
+  display: inline-block;
+  background: linear-gradient(to bottom, #5ba0db, #4187cf);
+  border: 1px solid #3f7ec0;
+  border-radius: 3px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 9px 18px;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.upload-btn:hover {
+  background: linear-gradient(to bottom, #5398d6, #3a7cc6);
+}
+
+/* Checkboxes use the brand blue when checked */
+input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #3a78c2;
+  cursor: pointer;
 }
